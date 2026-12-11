@@ -1,5 +1,6 @@
 node_modules/
 .next/
+.agents/skills/
 .env*
 !.env.example
 playwright-report/

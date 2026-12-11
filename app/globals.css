@@ -699,3 +699,23 @@ a[href]:not(:has(img,svg,div,article)):not(.button):hover{text-shadow:0 0 9px co
 :root[data-motion="reduced"] :is(a[href],button,summary,[role="button"],[role="tab"],[role="menuitem"],select):hover{scale:1!important;transform:none!important;transition:none!important}
 
 .avatar,.header-avatar img,img.header-avatar{aspect-ratio:1;object-fit:cover;border-radius:50%;flex-shrink:0}.avatar-crop{display:grid;gap:1rem;min-width:0}.avatar-crop-frame{width:256px;height:256px;max-width:100%;border-radius:50%;background-repeat:no-repeat;background-color:#151515;box-shadow:0 0 0 2px var(--accent),0 0 20px #ff650044;justify-self:center}.avatar-crop input[type=range]{width:100%;accent-color:var(--accent)}
+
+/* Full-screen, full-bleed homepage banner with readable copy and a direct store action. */
+.immersive-home .immersive-hero{height:100svh;min-height:min(540px,100svh);aspect-ratio:auto}
+.immersive-home .immersive-art-image{background-size:cover;background-position:center center}
+.immersive-home .immersive-fade{inset:0;height:auto;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 100%,transparent) 0%,color-mix(in srgb,var(--bg) 96%,transparent) 50%,color-mix(in srgb,var(--bg) 72%,transparent) 66%,transparent 86%),linear-gradient(0deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 58%,transparent) 17%,transparent 55%)}
+.immersive-copy{position:absolute;z-index:2;left:clamp(1rem,5.3vw,4.5rem);right:clamp(1rem,5.3vw,4.5rem);bottom:calc(var(--hero-overlap) + clamp(1.5rem,7vh,4rem));display:grid;justify-items:start;gap:clamp(.75rem,1.7vw,1.1rem);color:var(--text)}
+.immersive-copy h1{max-width:11ch;margin:0;font-family:var(--display);font-size:clamp(2.5rem,6.5vw,5.75rem);font-weight:500;line-height:.96;letter-spacing:-.045em;text-wrap:balance;text-transform:uppercase;text-shadow:0 3px 26px color-mix(in srgb,var(--bg) 55%,transparent)}
+.immersive-copy h1 span{display:block}
+.immersive-copy p{max-width:48ch;margin:0;color:var(--text);font-family:var(--support);font-size:clamp(1.05rem,1.7vw,1.35rem);font-weight:400;line-height:1.5;text-shadow:0 2px 12px color-mix(in srgb,var(--bg) 40%,transparent)}
+.immersive-cta{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:48px;width:max-content;margin-top:.25rem;padding:.7rem 1.1rem;border:1px solid #f15360;border-radius:6px;background:#d92332;color:#fff;font-family:var(--display);font-size:.9rem;font-weight:600;line-height:1.2;text-decoration:none;box-shadow:0 8px 22px #d9233238;transition:transform 180ms ease-out,box-shadow 180ms ease-out,background-color 180ms ease-out}
+.immersive-cta svg{transition:transform 180ms ease-out}
+.immersive-cta:hover{transform:translateY(-2px);background:#e62838;box-shadow:0 12px 28px #d9233252}
+.immersive-cta:hover svg{transform:translateX(3px)}
+.immersive-cta:active{transform:scale(.98)}
+.immersive-cta:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+@media(max-width:700px){.immersive-home .immersive-art-image{background-size:auto 100%;background-position:center top}.immersive-home .immersive-fade{height:auto;background:linear-gradient(0deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 82%,transparent) 27%,transparent 68%),linear-gradient(90deg,color-mix(in srgb,var(--bg) 36%,transparent),transparent 80%)}.immersive-copy{bottom:calc(var(--hero-overlap) + 1.5rem);gap:.8rem}.immersive-copy h1{font-size:clamp(2.35rem,8.3vw,4rem);max-width:12ch}.immersive-copy p{max-width:37ch;font-size:clamp(1rem,4vw,1.15rem)}}
+@media(max-width:390px){.immersive-copy{left:1rem;right:1rem}.immersive-copy h1{font-size:clamp(2rem,8vw,2.5rem)}}
+@media(prefers-reduced-motion:reduce){.immersive-cta,.immersive-cta svg{transition:none!important}.immersive-cta:hover,.immersive-cta:active,.immersive-cta:hover svg{transform:none!important}}
+:root[data-motion="reduced"] .immersive-cta,:root[data-motion="reduced"] .immersive-cta svg{transition:none!important}
+:root[data-motion="reduced"] .immersive-cta:hover,:root[data-motion="reduced"] .immersive-cta:active,:root[data-motion="reduced"] .immersive-cta:hover svg{transform:none!important}
