@@ -11,8 +11,8 @@ export function CardMotion({children,index=0,tilt=false}: {children:ReactNode;in
   const rotateX=useSpring(x,{stiffness:250,damping:25});
   const rotateY=useSpring(y,{stiffness:250,damping:25});
   return <motion.article className="game-card" style={tilt ? {rotateX,rotateY,transformPerspective:1000} : undefined}
-    initial={false} whileInView={reduced ? undefined : { y:[5,0] }}
-    viewport={{once:true,amount:.15}} transition={{duration:.28,delay:Math.min(index,7)*.045}}
+    initial={false} whileInView={reduced ? undefined : { opacity:[0,1], y:[18,0], filter:['blur(6px)','blur(0px)'] }}
+    viewport={{once:true,amount:.18}} transition={{duration:.58,delay:Math.min(index,7)*.055,ease:[.22,.8,.22,1]}}
     whileTap={reduced ? undefined : {scale:.98,transition:{duration:.12}}}
     onPointerMove={event=>{
       if(!tilt||reduced||event.pointerType!=='mouse') return;
