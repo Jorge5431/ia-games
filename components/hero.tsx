@@ -16,6 +16,7 @@ export function Hero(){
  const cueOpacity=useTransform(scrollYProgress,[0,.18,.42],[1,1,0]);
  return <section ref={section} className="immersive-hero" aria-labelledby="home-hero-title">
   <motion.div className="immersive-art" style={reduced?undefined:{opacity,y}} aria-hidden="true">
+   <div className="immersive-art-backdrop"/>
    <div className="immersive-art-image"/>
    {!reduced&&<div className="immersive-embers">{sparks.map((s,i)=><span key={i} style={{left:s.left+'%',top:s.top+'%',animationDelay:s.delay+'s',animationDuration:s.duration+'s'}}/>)}</div>}
   </motion.div>
