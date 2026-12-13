@@ -6,7 +6,7 @@ import { catalog, filters, isDirectVideoUrl, publicImage, publishedGame, type Me
 import { categories, calculateRatings, httpsUrl, money } from '@/lib/rules';
 import { db, session } from '@/lib/supabase';
 import { ownsGame } from '@/lib/entitlements';
-import { claimGame, updateWishlist } from '@/lib/player-actions';
+import { claimGame, claimGameAndReturn, updateWishlist } from '@/lib/player-actions';
 import { ActionForm } from '@/components/action-form';
 import { GameGrid } from '@/components/catalog-view';
 import { Gallery } from '@/components/gallery';
@@ -85,6 +85,13 @@ export default async function Page({params}:Props) {
           <p className="rating"><Star size={18}/>{stats.average===null?'Sem avaliações':stats.average.toFixed(1).replace('.',',')+' · '+stats.count+(stats.count===1?' avaliação':' avaliações')}</p>
           {stats.count>0 && <ul className="muted">{stats.distribution.map((quantity,index)=><li key={index}>{index+1} {index===0?'estrela':'estrelas'} · {quantity}</li>).reverse()}</ul>}
           {owned && <ReviewForm gameId={game.id} review={ownReview?.data as Review|undefined} path={path}/>}
+          {!owned && <div className="review-gate">
+            <p>{current ? 'Adicione este jogo à sua biblioteca para publicar uma avaliação.' : 'Entre na sua conta e tenha este jogo na biblioteca para publicar uma avaliação.'}</p>
+            {current ? game.price===0 ?
+              <ActionForm action={claimGameAndReturn.bind(null,game.id,path)} label="Adicionar à biblioteca e avaliar"/> :
+              <Link className="button" href={'/checkout/'+game.id}>Comprar e avaliar</Link> :
+              <Link className="button" href={'/login?next='+encodeURIComponent(path)}>Entrar para avaliar</Link>}
+          </div>}
           {(comments.data||[]).map(review=><div key={review.id} className="row"><p className="preformatted">{review.comment || 'Avaliação sem comentário'}</p><span className="pill">{review.rating}/5</span></div>)}
         </section>
       </div>

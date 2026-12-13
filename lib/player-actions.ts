@@ -54,6 +54,18 @@ export async function claimGame(gameId:string,_previous:ActionState,_form:FormDa
   redirect('/library');
 }
 
+export async function claimGameAndReturn(gameId:string,path:string,_previous:ActionState,_form:FormData):Promise<ActionState> {
+  void _form;
+  if(!uuid.safeParse(gameId).success) return {error:'Jogo inválido.'};
+  const safe=nextPath(path,'/library');
+  const {client}=await requireSession(safe);
+  const {error}=await client.rpc('claim_free_game',{p_game_id:gameId});
+  if(error) return fail(error,'Este jogo gratuito está indisponível.');
+  revalidatePath('/library');
+  revalidatePath(safe);
+  redirect(safe);
+}
+
 export async function updateWishlist(gameId:string,add:boolean,path:string,_previous:ActionState,_form:FormData):Promise<ActionState> {
   void _form;
   if(!uuid.safeParse(gameId).success) return {error:'Jogo inválido.'};
