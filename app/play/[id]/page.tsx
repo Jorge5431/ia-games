@@ -1,7 +1,16 @@
-import {requireSession} from '@/lib/supabase';
+import {requireSession,db} from '@/lib/supabase';
 import {notFound} from 'next/navigation';
 import {singleHtml} from '@/lib/single-html';
 import {WebPlayer} from '@/components/web-player';
+export async function generateMetadata({params}:{params:Promise<{id:string}>}){
+ const {id}=await params;
+ const client=await db();
+ const game=await client?.from('published_games_catalog').select('title').eq('id',id).maybeSingle();
+ const title=game?.data?.title||'Vornelix';
+ return {title,manifest:'/play/'+encodeURIComponent(id)+'/manifest.webmanifest',
+  appleWebApp:{capable:true,title,statusBarStyle:'black-translucent' as const},
+  icons:{apple:'/game-192.png'}};
+}
 export default async function Page({params}:{params:Promise<{id:string}>}){
  const {id}=await params;const {client}=await requireSession('/play/'+id);
  const {data:g}=await client.from('published_games_catalog').select('id,title,price').eq('id',id).maybeSingle();

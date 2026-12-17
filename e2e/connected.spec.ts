@@ -240,8 +240,14 @@ test.describe('Supabase local com Auth, Storage e Data API',()=>{
       buyerPage.getByRole('link',{name:'Jogar agora',exact:true}).click(),
     ]);
     await expect(playerTab).toHaveURL('/play/'+freeId);
+    const controls=playerTab.getByRole('button',{name:'Opções do jogo'});
+    await expect(playerTab.locator('.web-game-toolbar')).toBeHidden();
+    await controls.click();
+    await expect(playerTab.getByRole('button',{name:'Adicionar à tela inicial'})).toBeVisible();
     await expect(playerTab.getByRole('link',{name:'Abrir jogo diretamente'})).toHaveAttribute('href','https://example.com/game');
     await playerTab.getByRole('button',{name:'Tela cheia'}).click();
+    await expect(playerTab.locator('.web-game-toolbar')).toBeHidden();
+    await controls.click();
     await expect(playerTab.getByRole('button',{name:'Sair da tela cheia'})).toBeVisible();
     await expect.poll(()=>playerTab.evaluate(()=>document.fullscreenElement!==null)).toBe(true);
     await playerTab.close();
